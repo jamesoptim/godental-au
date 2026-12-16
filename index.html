@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GoDental.au: find a dentist near you</title>
-  <meta name="description" content="Find a dentist in Australia. Search 208 dental practices by suburb, postcode or treatment, in every state and territory.">
+  <meta name="description" content="Find a dentist in Australia. Search 219 dental practices by suburb, postcode or treatment, in every state and territory.">
   <meta name="theme-color" content="#F5F8F8">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
@@ -42,7 +42,7 @@
   <main class="wrap home">
   <section class="home-hero" aria-labelledby="hero-title">
     <h1 id="hero-title" class="display">Find a dentist near you</h1>
-    <p class="home-hero__sub">Search 208 dental practices across Australia.</p>
+    <p class="home-hero__sub">Search 219 dental practices across Australia.</p>
     <form class="hero-search" action="/search/" method="get" role="search" autocomplete="off">
       <label for="search-input" class="visually-hidden">Suburb or postcode</label>
       <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
@@ -68,13 +68,13 @@
         <li>
           <a href="/vic/" class="state-plate">
             <span class="state-plate__name">Victoria</span>
-            <span class="state-plate__count sc-nums">52</span>
+            <span class="state-plate__count sc-nums">56</span>
           </a>
         </li>
         <li>
           <a href="/nsw/" class="state-plate">
             <span class="state-plate__name">New South Wales</span>
-            <span class="state-plate__count sc-nums">89</span>
+            <span class="state-plate__count sc-nums">90</span>
           </a>
         </li>
         <li>
@@ -86,19 +86,19 @@
         <li>
           <a href="/sa/" class="state-plate">
             <span class="state-plate__name">South Australia</span>
-            <span class="state-plate__count sc-nums">9</span>
+            <span class="state-plate__count sc-nums">10</span>
           </a>
         </li>
         <li>
           <a href="/wa/" class="state-plate">
             <span class="state-plate__name">Western Australia</span>
-            <span class="state-plate__count sc-nums">17</span>
+            <span class="state-plate__count sc-nums">20</span>
           </a>
         </li>
         <li>
           <a href="/tas/" class="state-plate">
             <span class="state-plate__name">Tasmania</span>
-            <span class="state-plate__count sc-nums">8</span>
+            <span class="state-plate__count sc-nums">9</span>
           </a>
         </li>
         <li>
@@ -110,12 +110,70 @@
         <li>
           <a href="/act/" class="state-plate">
             <span class="state-plate__name">Australian Capital Territory</span>
-            <span class="state-plate__count sc-nums">10</span>
+            <span class="state-plate__count sc-nums">11</span>
           </a>
         </li>
     </ul>
   </section>
   
+  <section class="home-section" id="new-listings" aria-labelledby="new-listings-title">
+    <h2 id="new-listings-title" class="home-section__title">New listings</h2>
+    <div class="new-groups">
+      <div class="new-group">
+        <h3><a href="/vic/">Victoria</a></h3>
+        <ul>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/vic/bright-smiles-dental/">Bright Smiles Dental</a> <span>Geelong West</span></li>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/vic/gisborne-smiles/">Gisborne Smiles</a> <span>Gisborne</span></li>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/vic/newcomb-smiles/">Newcomb Smiles</a> <span>Newcomb</span></li>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/vic/pakenham-shine-dental/">Pakenham Shine Dental</a> <span>Pakenham</span></li>
+        </ul>
+      </div>
+      <div class="new-group">
+        <h3><a href="/nsw/">New South Wales</a></h3>
+        <ul>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/nsw/design-dental-baulkham-hills/">Design Dental Baulkham Hills</a> <span>Baulkham Hills</span></li>
+        </ul>
+      </div>
+      <div class="new-group">
+        <h3><a href="/sa/">South Australia</a></h3>
+        <ul>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/sa/windsor-gardens-dental-implant-centre/">Windsor Gardens Dental &amp; Implant Centre</a> <span>Windsor Gardens</span></li>
+        </ul>
+      </div>
+      <div class="new-group">
+        <h3><a href="/wa/">Western Australia</a></h3>
+        <ul>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/wa/aveley-dental/">Aveley Dental</a> <span>Aveley</span></li>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/wa/avon-terrace-dental/">Avon Terrace Dental</a> <span>York</span></li>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/wa/gingin-dental-clinic/">Gingin Dental Clinic</a> <span>Gingin</span></li>
+        </ul>
+      </div>
+      <div class="new-group">
+        <h3><a href="/tas/">Tasmania</a></h3>
+        <ul>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/tas/the-ruthy-clinic/">The Ruthy Clinic</a> <span>Launceston</span></li>
+        </ul>
+      </div>
+      <div class="new-group">
+        <h3><a href="/act/">Australian Capital Territory</a></h3>
+        <ul>
+          <li data-expires="2027-01-15T14:00:00.000Z"><a href="/act/kaleen-family-dental-surgery/">Kaleen Family Dental Surgery</a> <span>Kaleen</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var now = Date.now();
+    document.querySelectorAll('#new-listings li[data-expires]').forEach(function(li){
+      if (Date.parse(li.getAttribute('data-expires')) <= now) li.remove();
+    });
+    document.querySelectorAll('#new-listings .new-group').forEach(function(g){
+      if (!g.querySelector('li')) g.remove();
+    });
+    if (!document.querySelector('#new-listings li')) document.getElementById('new-listings').remove();
+  })();
+  </script>
 
   <p class="home-owner">Run a dental practice? <a href="/submit-listing/">List your practice</a> for free.</p>
   </main>

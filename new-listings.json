@@ -9,7 +9,14 @@
     "phone": "(03) 7034 0333",
     "website": "https://burwooddentalcare.com.au",
     "description": "Burwood Dental Care is a dental practice in Burwood East, open seven days, serving patients from Burwood, Glen Waverley and surrounding eastern suburbs. The team provides general, children's and cosmetic dentistry, including porcelain and composite veneers planned with Digital Smile Design.",
-    "services": ["General Dentistry", "Cosmetic Dentistry", "Children's Dentistry", "Orthodontics", "Veneers", "Digital Smile Design"],
+    "services": [
+      "General Dentistry",
+      "Cosmetic Dentistry",
+      "Children's Dentistry",
+      "Orthodontics",
+      "Veneers",
+      "Digital Smile Design"
+    ],
     "highlights": [
       "Porcelain and composite veneers",
       "Digital Smile Design treatment planning",
@@ -28,7 +35,16 @@
     "phone": "(03) 9311 1115",
     "website": "https://hampshirecrescentdental.com.au",
     "description": "Hampshire Crescent Dental Clinic is a family dental practice in Sunshine, in Melbourne's west. The clinic provides general and emergency dentistry along with dentures, crowns and bridges, implants, clear aligners, cosmetic treatments and children's dentistry.",
-    "services": ["General Dentistry", "Emergency Dentistry", "Dentures", "Crowns and Bridges", "Dental Implants", "Clear Aligners", "Cosmetic Dentistry", "Children's Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Emergency Dentistry",
+      "Dentures",
+      "Crowns and Bridges",
+      "Dental Implants",
+      "Clear Aligners",
+      "Cosmetic Dentistry",
+      "Children's Dentistry"
+    ],
     "highlights": [
       "Over 50 years of experience",
       "Emergency appointments available",
@@ -47,7 +63,18 @@
     "phone": "(03) 9380 1224",
     "website": "https://brunswicklifedental.com.au",
     "description": "Brunswick Life Dental Clinic is an established family dental practice on Sydney Road, Brunswick. For over ten years Dr Chris and the team have cared for patients across Brunswick, Coburg, Parkville, Carlton North, Fitzroy and Northcote, with a calm environment for anxious patients and a focus on prevention and patient education.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Children's Dentistry", "Fillings", "Crowns and Bridges", "Dentures", "Root Canal Treatment", "Teeth Whitening", "Emergency Dentistry", "Wisdom Teeth Removal"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Children's Dentistry",
+      "Fillings",
+      "Crowns and Bridges",
+      "Dentures",
+      "Root Canal Treatment",
+      "Teeth Whitening",
+      "Emergency Dentistry",
+      "Wisdom Teeth Removal"
+    ],
     "highlights": [
       "Over ten years serving Brunswick families",
       "Same-day emergency appointments",
@@ -66,7 +93,17 @@
     "phone": "(03) 9717 7311",
     "website": "https://sunburydentalgroup.com.au",
     "description": "Sunbury Dental Group provides personalised family dental care in Sunbury, from first toddler visits to seniors. The team focuses on clear explanations and comfortable, anxiety-aware care, offering implants, crowns and bridges, veneers, fillings, dentures, wisdom teeth management and emergency dentistry.",
-    "services": ["General Dentistry", "Emergency Dentistry", "Dental Implants", "Crowns and Bridges", "Veneers", "Composite Fillings", "Dentures", "Wisdom Teeth Removal", "Sports Mouthguards"],
+    "services": [
+      "General Dentistry",
+      "Emergency Dentistry",
+      "Dental Implants",
+      "Crowns and Bridges",
+      "Veneers",
+      "Composite Fillings",
+      "Dentures",
+      "Wisdom Teeth Removal",
+      "Sports Mouthguards"
+    ],
     "highlights": [
       "Care for the whole family, toddlers to seniors",
       "Relaxed space designed to ease dental anxiety",
@@ -85,7 +122,13 @@
     "phone": "(03) 9826 1702",
     "website": "https://nextsmile.com.au/melbourne/",
     "description": "Next Smile Melbourne is a dental implant clinic in Hawthorn for people across Melbourne considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -104,7 +147,13 @@
     "phone": "(02) 7200 5790",
     "website": "https://nextsmile.com.au/sydney/",
     "description": "Next Smile Sydney is a dental implant clinic in Bondi Junction for people across Sydney considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -123,7 +172,13 @@
     "phone": "(02) 4208 0151",
     "website": "https://nextsmile.com.au/all-on-4-wollongong/",
     "description": "Next Smile Wollongong is a dental implant clinic in Corrimal serving people across Wollongong and the Illawarra who are considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -142,7 +197,14 @@
     "phone": "0418 825 977",
     "website": "https://potterdentalsydney.com",
     "description": "Potter Dental Sydney is a family dental practice on Macquarie Street in the Sydney CBD, led by principal dentist Dr Christopher Potter. The gentle, caring team offers whitening, tooth-coloured restorations, veneers and crowns, endodontics and oral surgery in a relaxed setting for anxious patients.",
-    "services": ["Teeth Whitening", "Tooth-Coloured Restorations", "Veneers", "Dental Crowns", "Endodontics", "Oral Surgery"],
+    "services": [
+      "Teeth Whitening",
+      "Tooth-Coloured Restorations",
+      "Veneers",
+      "Dental Crowns",
+      "Endodontics",
+      "Oral Surgery"
+    ],
     "highlights": [
       "Led by principal dentist Dr Christopher Potter",
       "Macquarie Street, Sydney CBD",
@@ -161,7 +223,16 @@
     "phone": "(02) 6188 7103",
     "website": "https://adcdubbodentist.com.au",
     "description": "Advanced Dental Care is a dental practice in Dubbo with experienced practitioners providing general and advanced dental treatments. Services include fillings, crowns and bridges, dentures, gum disease treatment, wisdom tooth removal, teeth grinding treatment and dental implants.",
-    "services": ["Tooth Fillings", "Crowns and Bridges", "Dentures", "Gum Disease Treatment", "Wisdom Tooth Removal", "Teeth Grinding Treatment", "Dental Implants", "Cosmetic Dentistry"],
+    "services": [
+      "Tooth Fillings",
+      "Crowns and Bridges",
+      "Dentures",
+      "Gum Disease Treatment",
+      "Wisdom Tooth Removal",
+      "Teeth Grinding Treatment",
+      "Dental Implants",
+      "Cosmetic Dentistry"
+    ],
     "highlights": [
       "Experienced Dubbo dental team",
       "Dental implants and laser procedures",
@@ -180,7 +251,18 @@
     "phone": "(02) 9609 2935",
     "website": "https://www.drplaton.com.au",
     "description": "Dr Raymond Platon & Associates is a family dental clinic in Wetherill Park that has served the local community for over 30 years, led by Dr Raymond Platon since 2002. The multilingual team provides general, preventive, restorative, cosmetic, orthodontic and emergency care for patients from Bossley Park, Prairiewood, Fairfield West, Smithfield and St Johns Park.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Children's Dentistry", "Emergency Dentistry", "Root Canal Treatment", "Crowns and Bridges", "Teeth Whitening", "Porcelain Veneers", "Invisalign", "Wisdom Tooth Removal"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Children's Dentistry",
+      "Emergency Dentistry",
+      "Root Canal Treatment",
+      "Crowns and Bridges",
+      "Teeth Whitening",
+      "Porcelain Veneers",
+      "Invisalign",
+      "Wisdom Tooth Removal"
+    ],
     "highlights": [
       "Over 30 years of dental care in Wetherill Park",
       "Personalised care for children, teenagers and adults",
@@ -199,7 +281,14 @@
     "phone": "1300 721 184",
     "website": "https://www.drpaulopinho.com.au",
     "description": "Dr Paulo Pinho is a registered dental surgeon in the Sydney CBD providing dental implants, wisdom teeth removal and oral surgery under local and general anaesthetic. A member of the Australian Dental Association, he previously worked in the oral surgery department of the Royal Dental Hospital in Melbourne.",
-    "services": ["Dental Implants", "Wisdom Teeth Removal", "Oral Surgery", "Sleep Dentistry", "Invisible Braces", "Emergency Dentistry"],
+    "services": [
+      "Dental Implants",
+      "Wisdom Teeth Removal",
+      "Oral Surgery",
+      "Sleep Dentistry",
+      "Invisible Braces",
+      "Emergency Dentistry"
+    ],
     "highlights": [
       "Member of the Australian Dental Association",
       "Oral surgery under local and general anaesthetic",
@@ -218,7 +307,17 @@
     "phone": "(02) 9621 5566",
     "website": "https://www.westpointdental.com.au",
     "description": "Westpoint Dental Clinic is a dental practice inside Westpoint Blacktown, where Dr Frank, Dr Nazilla and the team provide treatments from general dentistry through to root canal therapy and orthodontics. The clinic is open six days, plus every second Sunday.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Orthodontics", "Teeth Whitening", "Cosmetic Dentistry", "Oral Surgery", "Microscopic Dentistry", "Wisdom Teeth Removal", "Root Canal Therapy"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Orthodontics",
+      "Teeth Whitening",
+      "Cosmetic Dentistry",
+      "Oral Surgery",
+      "Microscopic Dentistry",
+      "Wisdom Teeth Removal",
+      "Root Canal Therapy"
+    ],
     "highlights": [
       "Located in Westpoint Blacktown",
       "Open Saturdays and every second Sunday",
@@ -237,7 +336,14 @@
     "phone": "(07) 5681 1877",
     "website": "https://www.bundalldentalandimplants.com.au",
     "description": "Bundall Dental and Implants is a general dental practice in Bundall on the Gold Coast, led by Dr Mehran Shaibani. The practice offers comprehensive dental care with a focus on dental implants, from single-tooth replacement to full-arch solutions.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Cosmetic Dentistry", "Restorative Dentistry", "Dental Implants", "Emergency Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Cosmetic Dentistry",
+      "Restorative Dentistry",
+      "Dental Implants",
+      "Emergency Dentistry"
+    ],
     "highlights": [
       "Over 25 years of experience serving Gold Coast families",
       "Single-tooth and full-arch implant solutions",
@@ -256,7 +362,13 @@
     "phone": "(07) 3229 9333",
     "website": "https://nextsmile.com.au/brisbane/",
     "description": "Next Smile Brisbane is a dental implant clinic in the Brisbane CBD for people considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -275,7 +387,13 @@
     "phone": "(07) 5621 3331",
     "website": "https://nextsmile.com.au/gold-coast/",
     "description": "Next Smile Gold Coast is a dental implant clinic in Carrara serving people across the Gold Coast who are considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -294,7 +412,13 @@
     "phone": "(08) 8151 3095",
     "website": "https://nextsmile.com.au/adelaide/",
     "description": "Next Smile Adelaide is a dental implant clinic in Stepney serving people across Adelaide and South Australia who are considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -313,7 +437,13 @@
     "phone": "0484 001 995",
     "website": "https://nextsmile.com.au/perth/",
     "description": "Next Smile Perth is a dental implant clinic in the Perth CBD for people considering All-on-4 dental implants and full-arch tooth replacement. The clinic provides consultations and individual treatment planning based on clinical assessment.",
-    "services": ["All-on-4 Dental Implants", "Full-Arch Implant Consultations", "Dental Implant Treatment Planning", "Implant-Supported Teeth", "Implant Aftercare"],
+    "services": [
+      "All-on-4 Dental Implants",
+      "Full-Arch Implant Consultations",
+      "Dental Implant Treatment Planning",
+      "Implant-Supported Teeth",
+      "Implant Aftercare"
+    ],
     "highlights": [
       "Dedicated All-on-4 clinic",
       "Part of the Next Smile Australia network",
@@ -332,7 +462,11 @@
     "phone": "(08) 6388 4880",
     "website": "",
     "description": "Beyond Smiles Dental Kardinya is part of the Beyond Smiles Dental group, providing family dental care to Kardinya and surrounding southern Perth suburbs.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Family Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Family Dentistry"
+    ],
     "highlights": [
       "Part of the Beyond Smiles Dental group",
       "South Street, Kardinya",
@@ -349,7 +483,11 @@
     "phone": "(08) 6388 4882",
     "website": "",
     "description": "Beyond Smiles Dental Stirling is part of the Beyond Smiles Dental group, providing family dental care to Stirling and surrounding northern Perth suburbs.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Family Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Family Dentistry"
+    ],
     "highlights": [
       "Part of the Beyond Smiles Dental group",
       "Sanderling Street, Stirling",
@@ -366,7 +504,11 @@
     "phone": "(08) 6388 4885",
     "website": "",
     "description": "Beyond Smiles Dental Forrestdale is part of the Beyond Smiles Dental group, providing family dental care to Forrestdale and surrounding south-east Perth suburbs.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Family Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Family Dentistry"
+    ],
     "highlights": [
       "Part of the Beyond Smiles Dental group",
       "Ranford Road, Forrestdale",
@@ -383,7 +525,11 @@
     "phone": "(08) 6388 4883",
     "website": "",
     "description": "Beyond Smiles Dental Kwinana is part of the Beyond Smiles Dental group, providing family dental care inside Kwinana Marketplace for Kwinana and surrounding suburbs.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Family Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Family Dentistry"
+    ],
     "highlights": [
       "Part of the Beyond Smiles Dental group",
       "Inside Kwinana Marketplace",
@@ -400,7 +546,11 @@
     "phone": "(08) 6388 4886",
     "website": "",
     "description": "Beyond Smiles Dental Cockburn is part of the Beyond Smiles Dental group, providing family dental care to Cockburn Central and surrounding southern Perth suburbs.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Family Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Family Dentistry"
+    ],
     "highlights": [
       "Part of the Beyond Smiles Dental group",
       "Junction Boulevard, Cockburn Central",
@@ -417,11 +567,330 @@
     "phone": "(08) 6388 4884",
     "website": "",
     "description": "Beyond Smiles Dental Yanchep is part of the Beyond Smiles Dental group, providing family dental care to Yanchep and surrounding northern coastal suburbs.",
-    "services": ["General Dentistry", "Preventive Dentistry", "Family Dentistry"],
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Family Dentistry"
+    ],
     "highlights": [
       "Part of the Beyond Smiles Dental group",
       "Lindsay Beach Boulevard, Yanchep",
       "Family dental care"
+    ]
+  },
+  {
+    "state": "vic",
+    "listedDate": "2026-12-17",
+    "name": "Newcomb Smiles",
+    "slug": "newcomb-smiles",
+    "suburb": "Newcomb",
+    "address": "T28/71 Bellarine Highway, Newcomb VIC 3219",
+    "phone": "(03) 4051 1866",
+    "website": "https://www.newcombsmiles.com.au",
+    "description": "Newcomb Smiles is a family-owned dental practice led by Dr Angus Chen, serving Geelong's eastern suburbs since April 2026. The team provides general, cosmetic and restorative dentistry, implants, orthodontics, children's dentistry and emergency care.",
+    "services": [
+      "General Dentistry",
+      "Cosmetic Dentistry",
+      "Restorative Dentistry",
+      "Dental Implants",
+      "Orthodontics",
+      "Emergency Dentistry",
+      "Wisdom Teeth Removal",
+      "Root Canal Treatment",
+      "Children's Dentistry"
+    ],
+    "highlights": [
+      "Family-owned practice led by Dr Angus Chen",
+      "Opened in April 2026",
+      "Serving Geelong's eastern suburbs",
+      "Emergency dentistry"
+    ]
+  },
+  {
+    "state": "vic",
+    "listedDate": "2026-12-17",
+    "name": "Bright Smiles Dental",
+    "slug": "bright-smiles-dental",
+    "suburb": "Geelong West",
+    "address": "232 Shannon Avenue, Geelong West VIC 3218",
+    "phone": "(03) 5222 5622",
+    "website": "https://brightsmilescare.com.au",
+    "description": "Bright Smiles Dental is a dental practice in Geelong West led by principal dentist Dr Satvinder Kaur. The clinic treats patients of all ages, from routine examinations and fillings through to crowns, implants, braces and sedation dentistry.",
+    "services": [
+      "General Dentistry",
+      "Cosmetic Dentistry",
+      "Children's Dentistry",
+      "Emergency Dentistry",
+      "Composite Fillings",
+      "Crowns and Bridges",
+      "Dental Implants",
+      "Root Canal Treatment",
+      "Teeth Whitening",
+      "Invisalign",
+      "Braces",
+      "Sedation Dentistry",
+      "Teeth Grinding Treatment"
+    ],
+    "highlights": [
+      "Led by principal dentist Dr Satvinder Kaur",
+      "General, cosmetic and restorative dentistry",
+      "Care for patients of all ages",
+      "Sedation dentistry available"
+    ]
+  },
+  {
+    "state": "vic",
+    "listedDate": "2026-12-17",
+    "name": "Pakenham Shine Dental",
+    "slug": "pakenham-shine-dental",
+    "suburb": "Pakenham",
+    "address": "Shop 2/1 Hunt Way, Pakenham VIC 3810",
+    "phone": "(03) 5943 5509",
+    "website": "https://pakenhamshinedental.au",
+    "description": "Pakenham Shine Dental is a family dental clinic for patients of all ages in Pakenham, Officer, Beaconsfield and surrounding areas. Services include examinations, cleaning, extractions, dentures, crowns, veneers and emergency care, with X-rays on site.",
+    "services": [
+      "General Dentistry",
+      "Teeth Cleaning",
+      "Dental X-rays",
+      "Dental Extractions",
+      "Dentures",
+      "Dental Crowns",
+      "Veneers",
+      "Cosmetic Dentistry",
+      "Emergency Dentistry"
+    ],
+    "highlights": [
+      "Family and cosmetic dentistry",
+      "On-site dental X-rays",
+      "Sunday appointments",
+      "Serving Pakenham, Officer and Beaconsfield"
+    ]
+  },
+  {
+    "state": "vic",
+    "listedDate": "2026-12-17",
+    "name": "Gisborne Smiles",
+    "slug": "gisborne-smiles",
+    "suburb": "Gisborne",
+    "address": "Shop 1/33B Brantome Street, Gisborne VIC 3437",
+    "phone": "(03) 9880 2363",
+    "website": "https://www.gisbornesmiles.com.au",
+    "description": "Gisborne Smiles is a family dental clinic in Gisborne, founded by Dr Edwin Ten, caring for children, adults and seniors across the Macedon Ranges. The practice offers general, preventive, restorative and cosmetic dentistry.",
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Dental Implants",
+      "Teeth Whitening",
+      "Invisalign",
+      "Porcelain Veneers",
+      "Dental Crowns",
+      "Bridges",
+      "Dentures",
+      "Root Canal Treatment",
+      "Emergency Dentistry"
+    ],
+    "highlights": [
+      "Founded by Dr Edwin Ten",
+      "Located on Brantome Street, Gisborne",
+      "Serving the Macedon Ranges",
+      "Care for children, adults and seniors"
+    ]
+  },
+  {
+    "state": "nsw",
+    "listedDate": "2026-12-17",
+    "name": "Design Dental Baulkham Hills",
+    "slug": "design-dental-baulkham-hills",
+    "suburb": "Baulkham Hills",
+    "address": "518 Windsor Road, Baulkham Hills NSW 2153",
+    "phone": "(02) 9686 3334",
+    "website": "https://www.designdental.com.au",
+    "description": "Design Dental is a family dental practice in Baulkham Hills with a relaxed approach for anxious patients and clear advice before, during and after treatment. Services cover general, cosmetic and children's dentistry, orthodontics, implants and emergency care.",
+    "services": [
+      "General Dentistry",
+      "Cosmetic Dentistry",
+      "Preventive Dentistry",
+      "Children's Dentistry",
+      "Emergency Dentistry",
+      "Dental Implants",
+      "Teeth Whitening",
+      "Veneers",
+      "Root Canal Treatment",
+      "Dental Fillings",
+      "Dental Extractions",
+      "Crowns and Bridges",
+      "Invisalign",
+      "Orthodontics"
+    ],
+    "highlights": [
+      "General and cosmetic dentistry",
+      "Family-friendly dental care",
+      "Emergency appointments",
+      "Flexible payment options",
+      "Entry via Saint Michael Place"
+    ]
+  },
+  {
+    "state": "sa",
+    "listedDate": "2026-12-17",
+    "name": "Windsor Gardens Dental & Implant Centre",
+    "slug": "windsor-gardens-dental-implant-centre",
+    "suburb": "Windsor Gardens",
+    "address": "1 Longview Road, Windsor Gardens SA 5087",
+    "phone": "(08) 8369 1733",
+    "website": "https://windsorgardensdental.com.au",
+    "description": "Windsor Gardens Dental & Implant Centre is led by Dr Malik and cares for patients of all ages. The clinic provides routine check-ups and preventive care through to implants, orthodontics, crowns and cosmetic treatment.",
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Dental Implants",
+      "Invisalign",
+      "Orthodontics",
+      "Cosmetic Dentistry",
+      "Dental Crowns"
+    ],
+    "highlights": [
+      "Led by Dr Malik",
+      "Dental implants and orthodontics",
+      "Open Saturday mornings",
+      "Care for patients of all ages"
+    ]
+  },
+  {
+    "state": "wa",
+    "listedDate": "2026-12-17",
+    "name": "Avon Terrace Dental",
+    "slug": "avon-terrace-dental",
+    "suburb": "York",
+    "address": "129 Avon Terrace, York WA 6302",
+    "phone": "(08) 9641 2123",
+    "website": "https://avonterracedental.com.au",
+    "description": "Avon Terrace Dental provides general, cosmetic and implant dentistry for patients in York and Northam. The team explains treatment options in clear, simple language and sees patients for urgent dental problems.",
+    "services": [
+      "General Dentistry",
+      "Cosmetic Dentistry",
+      "Dental Implants",
+      "Invisalign",
+      "Emergency Dentistry"
+    ],
+    "highlights": [
+      "Located on Avon Terrace, York",
+      "Serving York and Northam",
+      "Implant and cosmetic dentistry",
+      "Clear aligner treatment"
+    ]
+  },
+  {
+    "state": "wa",
+    "listedDate": "2026-12-17",
+    "name": "Aveley Dental",
+    "slug": "aveley-dental",
+    "suburb": "Aveley",
+    "address": "Shop C1/311 Millhouse Road, Aveley WA 6069",
+    "phone": "(08) 6246 0144",
+    "website": "https://www.aveleydental.com.au",
+    "description": "Aveley Dental cares for patients from Aveley, Ellenbrook, Bullsbrook, Brabham, The Vines, Belhus and Chittering. The practice offers general, cosmetic and children's dentistry, implants, sedation for nervous patients and emergency care.",
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Dental Check-ups",
+      "Wisdom Teeth Removal",
+      "Dental Extractions",
+      "Children's Dentistry",
+      "Mouthguards",
+      "Dental Implants",
+      "Dental Crowns",
+      "Bridges",
+      "Dentures",
+      "Teeth Whitening",
+      "Smile Makeovers",
+      "Invisalign",
+      "Porcelain Veneers",
+      "Emergency Dentistry",
+      "Sedation Dentistry"
+    ],
+    "highlights": [
+      "Located on Millhouse Road, Aveley",
+      "Sedation dentistry for nervous patients",
+      "Emergency dental care",
+      "Serving Ellenbrook and surrounds"
+    ]
+  },
+  {
+    "state": "wa",
+    "listedDate": "2026-12-17",
+    "name": "Gingin Dental Clinic",
+    "slug": "gingin-dental-clinic",
+    "suburb": "Gingin",
+    "address": "4A Brockman Street, Gingin WA 6503",
+    "phone": "(08) 9575 3563",
+    "website": "https://www.gingindentalclinic.com.au",
+    "description": "Gingin Dental Clinic is a dental practice on Brockman Street providing general, cosmetic, laser and emergency dentistry, teeth whitening and dentures for the Gingin community.",
+    "services": [
+      "General Dentistry",
+      "Emergency Dentistry",
+      "Cosmetic Dentistry",
+      "Laser Dentistry",
+      "Teeth Whitening",
+      "Dentures"
+    ],
+    "highlights": [
+      "Located on Brockman Street, Gingin",
+      "General and emergency dentistry",
+      "Laser dentistry",
+      "Dentures and teeth whitening"
+    ]
+  },
+  {
+    "state": "tas",
+    "listedDate": "2026-12-17",
+    "name": "The Ruthy Clinic",
+    "slug": "the-ruthy-clinic",
+    "suburb": "Launceston",
+    "address": "54 Elphin Road, Launceston TAS 7250",
+    "phone": "(03) 6351 5640",
+    "website": "https://www.theruthyclinic.com.au",
+    "description": "The Ruthy Clinic is an independent dental practice on Elphin Road in Launceston. The team provides preventive, restorative and cosmetic dentistry for adults and children. Patients can book online or call reception for an emergency appointment.",
+    "services": [
+      "General Dentistry",
+      "Dental Check-ups",
+      "Fillings",
+      "Crowns and Bridges",
+      "Emergency Dentistry",
+      "Root Canal Treatment",
+      "Dental Extractions",
+      "Dental Implants",
+      "Veneers",
+      "Teeth Whitening",
+      "Mouthguards",
+      "Night Splints"
+    ],
+    "highlights": [
+      "Independent practice in Launceston",
+      "Open Monday to Saturday, 8:30am to 5pm",
+      "Sundays by appointment",
+      "Online booking"
+    ]
+  },
+  {
+    "state": "act",
+    "listedDate": "2026-12-17",
+    "name": "Kaleen Family Dental Surgery",
+    "slug": "kaleen-family-dental-surgery",
+    "suburb": "Kaleen",
+    "address": "Kaleen Shopping Centre, Gwydir Square, Kaleen ACT 2617",
+    "phone": "(02) 6241 5941",
+    "website": "https://kaleenfamilydental.com.au",
+    "description": "Kaleen Family Dental Surgery is a dental clinic in Kaleen Shopping Centre, led by principal dentist Dr Henny Purba. The practice provides general, preventive, cosmetic and advanced dentistry in a friendly, comfortable setting.",
+    "services": [
+      "General Dentistry",
+      "Preventive Dentistry",
+      "Cosmetic Dentistry"
+    ],
+    "highlights": [
+      "Led by principal dentist Dr Henny Purba",
+      "Located in Kaleen Shopping Centre",
+      "General, preventive and cosmetic care"
     ]
   }
 ]
