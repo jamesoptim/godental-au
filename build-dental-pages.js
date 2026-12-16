@@ -3546,9 +3546,8 @@ function stateNav(currentSlug) {
 // HTML TEMPLATES
 // ============================================================
 
-function htmlShell({ title, metaDescription, bodyClass, content, canonical, noindex, scrollcraft, navState }) {
+function htmlShell({ title, metaDescription, bodyClass, content, canonical, noindex, navState }) {
   const year = new Date().getFullYear();
-  const concernNames = Object.fromEntries(concerns.map((c) => [c.id, c.short]));
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -3562,42 +3561,9 @@ function htmlShell({ title, metaDescription, bodyClass, content, canonical, noin
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&display=swap">${scrollcraft ? '\n  <link rel="stylesheet" href="/scrollcraft.css">\n  <script src="/scrollcraft.js" defer></script>' : ''}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script>
-  (function(){
-    // "Your search" pill: the visitor's chosen treatment and state, carried across pages.
-    var names = ${JSON.stringify(concernNames)};
-    function paint(sel){
-      var pill = document.querySelector('[data-your-search]');
-      if (!pill) return;
-      sel = sel || window.GoDentalSearch.get();
-      var parts = [];
-      if (sel.concern && names[sel.concern]) parts.push(names[sel.concern]);
-      if (sel.state) parts.push(sel.state);
-      if (!parts.length) { pill.hidden = true; return; }
-      var qs = new URLSearchParams();
-      if (sel.concern) qs.set('concern', sel.concern);
-      if (sel.state) qs.set('state', sel.state);
-      pill.href = '/search/?' + qs.toString();
-      pill.querySelector('[data-your-search-value]').textContent = parts.join(' \\u00b7 ');
-      pill.hidden = false;
-    }
-    window.GoDentalSearch = {
-      paint: function(){ paint(); },
-      get: function(){ try { return JSON.parse(localStorage.getItem('gd-search') || '{}'); } catch (e) { return {}; } },
-      set: function(patch){
-        var sel = this.get();
-        for (var k in patch) { if (patch[k]) sel[k] = patch[k]; else delete sel[k]; }
-        try { localStorage.setItem('gd-search', JSON.stringify(sel)); } catch (e) {}
-        paint(sel);
-        document.dispatchEvent(new CustomEvent('gd:search', { detail: sel }));
-        return sel;
-      }
-    };
-  })();
-  </script>
 </head>
 <body class="${bodyClass}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -3607,11 +3573,6 @@ function htmlShell({ title, metaDescription, bodyClass, content, canonical, noin
       <nav class="site-nav" id="site-nav" aria-label="Main">
         ${stateNav(navState || '')}
       </nav>
-      <a class="your-search" href="/search/" data-your-search hidden>
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <span class="your-search__label">Your search</span>
-        <span class="your-search__value" data-your-search-value></span>
-      </a>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     </div>
   </header>
@@ -3622,7 +3583,7 @@ function htmlShell({ title, metaDescription, bodyClass, content, canonical, noin
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <img src="/images/logo.png" alt="GoDental.au" width="979" height="233" loading="lazy">
-        <p>Australia&rsquo;s dental directory. Every listing is submitted by the practice and checked by hand before it goes live.</p>
+        <p>A directory of dental practices in every state and territory.</p>
       </div>
       <nav class="footer-col" aria-label="Find a dentist by state">
         <h2>Find a dentist</h2>
@@ -3651,7 +3612,6 @@ function htmlShell({ title, metaDescription, bodyClass, content, canonical, noin
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
     });
-    if (window.GoDentalSearch) GoDentalSearch.paint();
   })();
   </script>
 </body>
@@ -3759,126 +3719,20 @@ function generateSearchData(postcodeMap) {
   return searchData;
 }
 
-// --- Smile chart (homepage signature) ---
-// Two arches of eight teeth per side, drawn as an occlusal chart. Each tooth
-// belongs to a treatment group; geometry is computed here so the page ships
-// plain SVG.
-const TOOTH_GROUPS = {
-  upper: ['cosmetic', 'cosmetic', 'cosmetic', 'checkups', 'checkups', 'rootcanal', 'rootcanal', 'wisdom'],
-  lower: ['straighten', 'straighten', 'straighten', 'checkups', 'checkups', 'missing', 'missing', 'wisdom'],
-};
-const TOOTH_ANGLES = [0.1, 0.29, 0.48, 0.67, 0.86, 1.08, 1.31, 1.53];
-const TOOTH_SIZES = [[24, 30], [20, 28], [22, 30], [24, 26], [24, 26], [32, 30], [30, 30], [27, 27]];
-
-function smileChartSvg() {
-  const A = 148;
-  const B = 150;
-  const cx = 210;
-  const r = (n) => Math.round(n * 10) / 10;
-  const arches = [
-    { key: 'upper', top: 36, dir: 1 },
-    { key: 'lower', top: 404, dir: -1 },
-  ];
-  const teeth = [];
-  const gums = [];
-  const labels = [];
-  for (const arch of arches) {
-    const pt = (phi, grow = 0) => ({
-      x: cx + (A + grow) * Math.sin(phi),
-      y: arch.top + arch.dir * ((B + grow) - (B + grow) * Math.cos(phi)) - arch.dir * grow,
-    });
-    // Gum band: one path out along the outer edge and back along the inner edge
-    const steps = 48;
-    const outer = [];
-    const inner = [];
-    for (let i = 0; i <= steps; i++) {
-      const phi = -1.62 + (3.24 * i) / steps;
-      outer.push(pt(phi, 24));
-      inner.push(pt(phi, -24));
-    }
-    const d = `M${outer.map((p) => `${r(p.x)} ${r(p.y)}`).join(' L')} L${inner.reverse().map((p) => `${r(p.x)} ${r(p.y)}`).join(' L')} Z`;
-    gums.push(`<path class="chart-gum" d="${d}" pathLength="1"/>`);
-
-    TOOTH_ANGLES.forEach((a, i) => {
-      for (const side of [-1, 1]) {
-        const phi = a * side;
-        const p = pt(phi);
-        const tx = A * Math.cos(phi);
-        const ty = arch.dir * B * Math.sin(phi);
-        const angle = (Math.atan2(ty, tx) * 180) / Math.PI;
-        const [w, h] = TOOTH_SIZES[i];
-        const group = TOOTH_GROUPS[arch.key][i];
-        teeth.push(
-          `<rect class="tooth" data-concern="${group}" style="--d:${r(i / 7)}" x="${r(p.x - w / 2)}" y="${r(p.y - h / 2)}" width="${w}" height="${h}" rx="${r(Math.min(w, h) * 0.42)}" transform="rotate(${r(angle)} ${r(p.x)} ${r(p.y)})"/>`
-        );
-      }
-    });
-
-    // One label per group, on the right-hand side, outside the arch
-    const seen = new Set();
-    TOOTH_GROUPS[arch.key].forEach((group, i) => {
-      if (seen.has(group) || group === 'checkups' && arch.key === 'lower') return;
-      seen.add(group);
-      const idx = TOOTH_GROUPS[arch.key].map((g, j) => (g === group ? j : -1)).filter((j) => j >= 0);
-      const mid = idx.reduce((s, j) => s + TOOTH_ANGLES[j], 0) / idx.length;
-      const p = pt(mid, 48);
-      const c = concerns.find((x) => x.id === group);
-      labels.push(
-        `<text class="chart-label" data-concern="${group}" style="--d:${r(i / 7)}" x="${r(p.x + 8)}" y="${r(p.y + 5)}">${escapeHtml(c.short)}</text>`
-      );
-    });
-  }
-  return `<svg class="chart-svg" viewBox="0 0 530 440" role="img" aria-labelledby="chart-svg-title">
-          <title id="chart-svg-title">Dental chart: upper and lower teeth grouped by treatment</title>
-          <g class="chart-gums">${gums.join('')}</g>
-          <g class="chart-teeth">${teeth.join('')}</g>
-          <g class="chart-labels" aria-hidden="true">${labels.join('')}</g>
-        </svg>`;
-}
-
 // --- Homepage ---
 function buildHomepage() {
-  const all = states.flatMap((s) => practices[s.slug].map((p) => ({ ...p, stateAbbr: s.abbr })));
-  const totalPractices = all.length;
-  const maxState = Math.max(...states.map((s) => practices[s.slug].length));
+  const totalPractices = states.reduce((n, s) => n + practices[s.slug].length, 0);
 
-  // Real counts for every concern, overall and by state, computed from the listings
-  const concernData = Object.fromEntries(
-    concerns.map((c) => {
-      const byState = Object.fromEntries(
-        states.map((s) => [s.abbr, practices[s.slug].filter((p) => concernsFor(p).includes(c.id)).length])
-      );
-      return [c.id, { name: c.name, short: c.short, total: Object.values(byState).reduce((a, b) => a + b, 0), byState }];
-    })
-  );
-
-  const chartButtons = concerns
-    .filter((c) => !c.toggle)
-    .map(
-      (c) => `<li><button type="button" class="concern-btn" data-concern="${c.id}" aria-pressed="false">
-              <span class="concern-btn__name">${escapeHtml(c.name)}</span>
-              <span class="concern-btn__count sc-nums">${concernData[c.id].total}</span>
-            </button></li>`
-    )
-    .join('\n            ');
-  const chartToggles = concerns
-    .filter((c) => c.toggle)
-    .map(
-      (c) => `<button type="button" class="concern-btn concern-btn--toggle" data-concern="${c.id}" aria-pressed="false">
-              <i class="fa-solid ${c.id === 'emergency' ? 'fa-bolt' : 'fa-child-reaching'}" aria-hidden="true"></i>
-              <span class="concern-btn__name">${c.id === 'emergency' ? 'It hurts right now' : 'For kids'}</span>
-            </button>`
-    )
-    .join('\n            ');
+  const treatmentLinks = concerns
+    .map((c) => `<li><a class="chip-btn" href="/search/?concern=${c.id}">${escapeHtml(c.short)}</a></li>`)
+    .join('\n        ');
 
   const stateRows = states
     .map(
-      (s) => `<li class="state-plate">
-          <a href="/${s.slug}/" class="state-plate__link" data-state="${s.abbr}">
-            <span class="state-plate__abbr">${s.abbr}</span>
+      (s) => `<li>
+          <a href="/${s.slug}/" class="state-plate">
             <span class="state-plate__name">${s.name}</span>
-            <span class="state-plate__count"><span class="sc-nums" data-sc-count="0 ${practices[s.slug].length}">${practices[s.slug].length}</span> practices</span>
-            <span class="state-plate__match" data-state-match="${s.abbr}" hidden></span>
+            <span class="state-plate__count sc-nums">${practices[s.slug].length}</span>
           </a>
         </li>`
     )
@@ -3895,37 +3749,26 @@ function buildHomepage() {
         .sort((a, b) => b.listedDate.localeCompare(a.listedDate) || a.name.localeCompare(b.name)),
     }))
     .filter((g) => g.items.length);
-  const newCount = newGroups.reduce((n, g) => n + g.items.length, 0);
 
   const newListingsSection = newGroups.length
     ? `
-  <section class="new-listings" id="new-listings" data-sc-act="pan" data-sc-span="${Math.max(2.2, newGroups.length * 0.55 + 1)}" aria-labelledby="new-listings-title">
-    <div class="new-stage" data-sc-stage>
-      <div class="new-rail" data-sc-pan="0.04">
-        <div class="new-rail__intro">
-          <h2 id="new-listings-title" class="h2">New on GoDental</h2>
-          <p><span class="sc-nums">${newCount}</span> practices joined in the last ${NEW_LISTING_DAYS} days. Each one was submitted by the practice and checked by hand.</p>
-        </div>
-        ${newGroups
-          .map(
-            (g) => `
-        <div class="new-group">
-          <h3><a href="/${g.state.slug}/">${g.state.name}</a> <span class="chip">${g.state.abbr}</span></h3>
-          <ul>
-            ${g.items
-              .map(
-                (p) => `<li data-expires="${newListingExpiry(p.listedDate).toISOString()}"><a href="/${g.state.slug}/${p.slug}/">${escapeHtml(p.name)}</a><span>${escapeHtml(p.suburb)}</span></li>`
-              )
-              .join('\n            ')}
-          </ul>
-        </div>`
-          )
-          .join('\n')}
-        <div class="new-rail__outro">
-          <p>Run a dental practice? Listing is free.</p>
-          <a href="/submit-listing/" class="btn btn--quiet">List your practice</a>
-        </div>
-      </div>
+  <section class="home-section" id="new-listings" aria-labelledby="new-listings-title">
+    <h2 id="new-listings-title" class="home-section__title">New listings</h2>
+    <div class="new-groups">
+      ${newGroups
+        .map(
+          (g) => `<div class="new-group">
+        <h3><a href="/${g.state.slug}/">${g.state.name}</a></h3>
+        <ul>
+          ${g.items
+            .map(
+              (p) => `<li data-expires="${newListingExpiry(p.listedDate).toISOString()}"><a href="/${g.state.slug}/${p.slug}/">${escapeHtml(p.name)}</a> <span>${escapeHtml(p.suburb)}</span></li>`
+            )
+            .join('\n          ')}
+        </ul>
+      </div>`
+        )
+        .join('\n      ')}
     </div>
   </section>
   <script>
@@ -3942,256 +3785,35 @@ function buildHomepage() {
   </script>`
     : '';
 
-  const concernOptions = concerns
-    .map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
-    .join('');
-  const stateOptions = states.map((s) => `<option value="${s.abbr}">${s.name}</option>`).join('');
-
   const content = `
-  <main class="home" id="home">
-
-  <section class="hero" data-sc-act="pin" data-sc-span="1.7" aria-labelledby="hero-title">
-    <div class="hero-stage" data-sc-stage>
-      <div class="hero-plane hero-plane--room" aria-hidden="true">
-        <picture>
-          <img src="/images/home/hero-room.jpg" alt="" width="2048" height="1152" fetchpriority="high">
-        </picture>
-        <img class="hero-desk" src="/images/home/hero-desk.png" alt="" width="2048" height="1152">
-      </div>
-      <div class="hero-veil" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <h1 id="hero-title" class="display">Find a dentist you&rsquo;ll actually go back to.</h1>
-        <p class="hero-sub">${totalPractices} Australian practices, each checked by hand. Search by suburb, or start with the tooth that hurts.</p>
-        <form class="hero-search" action="/search/" method="get" role="search" autocomplete="off">
-          <label for="search-input" class="visually-hidden">Suburb or postcode</label>
-          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-          <input type="text" id="search-input" name="q" class="hero-search__input" placeholder="Suburb or postcode" autocomplete="off">
-          <button type="submit" class="btn btn--primary">Find a dentist</button>
-          <ul id="search-autocomplete" class="search-autocomplete" role="listbox"></ul>
-        </form>
-      </div>
-      <div class="hero-door" aria-hidden="true">
-        <div class="hero-door__glass"></div>
-        <div class="hero-door__handle"></div>
-      </div>
-    </div>
+  <main class="wrap home">
+  <section class="home-hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="display">Find a dentist near you</h1>
+    <p class="home-hero__sub">Search ${totalPractices} dental practices across Australia.</p>
+    <form class="hero-search" action="/search/" method="get" role="search" autocomplete="off">
+      <label for="search-input" class="visually-hidden">Suburb or postcode</label>
+      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+      <input type="text" id="search-input" name="q" class="hero-search__input" placeholder="Suburb or postcode" autocomplete="off">
+      <button type="submit" class="btn btn--primary">Search</button>
+      <ul id="search-autocomplete" class="search-autocomplete" role="listbox"></ul>
+    </form>
+    <ul class="home-treatments" aria-label="Browse by treatment">
+        ${treatmentLinks}
+    </ul>
   </section>
 
-  <section class="hush" aria-label="How GoDental works">
-    <p class="hush__line" data-sc-in>Most directories ask where you live first. <span>We start with what&rsquo;s bothering you.</span></p>
-  </section>
-
-  <section class="chart-act" id="chart" data-sc-act="pin" data-sc-span="2.6" aria-labelledby="chart-title">
-    <div class="chart-stage" data-sc-stage>
-      <div class="wrap chart-layout">
-        <div class="chart-intro">
-          <h2 id="chart-title" class="h2">Tap the tooth that&rsquo;s bothering you.</h2>
-          <p class="lede">Each part of the smile is a kind of treatment. Pick one and we&rsquo;ll show you how many listed practices offer it, and where.</p>
-        </div>
-        <div class="chart-controls">
-          <ul class="concern-list" aria-label="Treatments">
-            ${chartButtons}
-          </ul>
-          <div class="concern-toggles">
-            ${chartToggles}
-          </div>
-        </div>
-        <div class="chart-figure">
-          ${smileChartSvg()}
-        </div>
-        <div class="chart-panel" aria-live="polite">
-          <p class="chart-panel__kicker" data-panel-kicker>Pick a tooth</p>
-          <p class="chart-panel__count"><span class="sc-nums" data-panel-count>${totalPractices}</span></p>
-          <p class="chart-panel__name" data-panel-name>practices listed across Australia</p>
-          <ol class="chart-bars" data-panel-bars>
-            ${states
-              .map(
-                (s) => `<li><span class="chart-bars__abbr">${s.abbr}</span><span class="chart-bars__track"><span class="chart-bars__fill" data-bar="${s.abbr}" style="--v:${(practices[s.slug].length / maxState).toFixed(3)}"></span></span><span class="chart-bars__n sc-nums" data-bar-n="${s.abbr}">${practices[s.slug].length}</span></li>`
-              )
-              .join('\n            ')}
-          </ol>
-          <a class="btn btn--primary chart-panel__go" href="/search/" data-panel-go>Find a dentist</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="states" data-sc-act="flow" aria-labelledby="states-title">
-    <div class="wrap">
-      <div class="states-head" data-sc-in>
-        <h2 id="states-title" class="h2">Where are you?</h2>
-        <p class="lede" data-states-lede>Every state and territory, with the number of listed practices in each.</p>
-      </div>
-      <div class="states-wipe" data-sc-reveal="up" data-sc-reveal-at="0 0.35">
-        <ul class="state-plates">
+  <section class="home-section" aria-labelledby="states-title">
+    <h2 id="states-title" class="home-section__title">Browse by state</h2>
+    <ul class="state-plates">
         ${stateRows}
-        </ul>
-      </div>
-    </div>
+    </ul>
   </section>
   ${newListingsSection}
 
-  <section class="trust" data-sc-act="flow" aria-labelledby="trust-title">
-    <div class="wrap trust-layout">
-      <figure class="trust-photo">
-        <div class="trust-photo__frame">
-          <img src="/images/home/trust.jpg" alt="A dental practice front desk with appointment cards, a small plant and a glass of water in morning light" width="1050" height="1400" loading="lazy" data-sc-parallax="-0.6">
-        </div>
-      </figure>
-      <div class="trust-copy" data-sc-in data-sc-stagger="70">
-        <h2 id="trust-title" class="h2">Why you can trust the list</h2>
-        <p class="lede">GoDental is small on purpose. Nobody gets on it by accident.</p>
-        <dl class="trust-facts">
-          <div><dt>Submitted by the practice</dt><dd>Every listing comes from the practice owner, manager or their own staff.</dd></div>
-          <div><dt>Checked by a person</dt><dd>Addresses, phone numbers and services are read and corrected by hand before anything goes live.</dd></div>
-          <div><dt>No agencies</dt><dd>We don&rsquo;t accept listings from marketing agencies or third-party listing services.</dd></div>
-          <div><dt>Free for patients</dt><dd>No account, no booking fee. Call the practice directly.</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing" id="appointment" aria-labelledby="card-title">
-    <div class="wrap closing-layout">
-      <form class="appt-card" action="/search/" method="get" data-sc-in>
-        <div class="appt-card__head">
-          <img src="/images/favicon-192.png" alt="" width="40" height="40">
-          <h2 id="card-title">Your appointment card</h2>
-        </div>
-        <div class="appt-card__row">
-          <label for="appt-concern">Treatment</label>
-          <select id="appt-concern" name="concern"><option value="">Anything</option>${concernOptions}</select>
-        </div>
-        <div class="appt-card__row">
-          <label for="appt-state">State</label>
-          <select id="appt-state" name="state"><option value="">Anywhere</option>${stateOptions}</select>
-        </div>
-        <div class="appt-card__row">
-          <label for="appt-q">Suburb or postcode</label>
-          <input id="appt-q" name="q" type="text" inputmode="text" placeholder="Optional" autocomplete="postal-code">
-        </div>
-        <div class="appt-card__foot">
-          <button type="submit" class="btn btn--primary btn--lg">Find a dentist</button>
-          <p>Free, no account needed.</p>
-        </div>
-      </form>
-      <div class="closing-aside">
-        <p class="closing-aside__line">That&rsquo;s it. No sign-up, no booking fee. Just the practices, and their phone numbers.</p>
-        <p>Run a practice? <a href="/submit-listing/">List your practice</a>, it&rsquo;s free.</p>
-      </div>
-    </div>
-  </section>
-
+  <p class="home-owner">Run a dental practice? <a href="/submit-listing/">List your practice</a> for free.</p>
   </main>
   <script>
-  document.addEventListener('DOMContentLoaded', function(){
-    var DATA = ${JSON.stringify(concernData)};
-    var TOTAL = ${totalPractices};
-    var STATE_TOTALS = ${JSON.stringify(Object.fromEntries(states.map((s) => [s.abbr, practices[s.slug].length])))};
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var narrow = window.matchMedia('(max-width: 860px)').matches;
-    var home = document.getElementById('home');
-    var chart = document.getElementById('chart');
-
-    // Phones get the chart in natural flow: a pinned instrument taller than the
-    // screen cannot be tapped comfortably.
-    if (narrow || reduce) chart.setAttribute('data-sc-act', 'flow');
-    // Reduced motion: nothing animates in the hero, so it should not hold the page either
-    if (reduce) document.querySelector('.hero').setAttribute('data-sc-act', 'flow');
-    if (window.ScrollCraft) ScrollCraft.mount(home);
-
-    // ---- smile chart -------------------------------------------------------
-    var order = ['wisdom', 'rootcanal', 'missing', 'checkups', 'straighten', 'cosmetic'];
-    var chosen = null;
-    var shown = undefined;
-    var kicker = chart.querySelector('[data-panel-kicker]');
-    var countEl = chart.querySelector('[data-panel-count]');
-    var nameEl = chart.querySelector('[data-panel-name]');
-    var goEl = chart.querySelector('[data-panel-go]');
-    var buttons = chart.querySelectorAll('.concern-btn');
-
-    function show(id, demo) {
-      if (id === shown) return;
-      shown = id;
-      chart.setAttribute('data-active', id || '');
-      buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(!demo && b.dataset.concern === id)); });
-      var d = id ? DATA[id] : null;
-      kicker.textContent = d ? (demo ? 'For example' : 'Your pick') : 'Pick a tooth';
-      countEl.textContent = d ? d.total : TOTAL;
-      nameEl.textContent = d ? 'practices offer ' + d.name.toLowerCase() : 'practices listed across Australia';
-      var max = 1;
-      Object.keys(STATE_TOTALS).forEach(function(s){ max = Math.max(max, d ? d.byState[s] : STATE_TOTALS[s]); });
-      Object.keys(STATE_TOTALS).forEach(function(s){
-        var n = d ? d.byState[s] : STATE_TOTALS[s];
-        chart.querySelector('[data-bar="' + s + '"]').style.setProperty('--v', (n / max).toFixed(3));
-        chart.querySelector('[data-bar-n="' + s + '"]').textContent = n;
-      });
-      goEl.href = '/search/' + (id ? '?concern=' + id : '');
-    }
-
-    function choose(id) {
-      chosen = (chosen === id) ? null : id;
-      show(chosen, false);
-      if (window.GoDentalSearch) GoDentalSearch.set({ concern: chosen });
-      paintStates();
-      document.getElementById('appt-concern').value = chosen || '';
-    }
-
-    buttons.forEach(function(b){ b.addEventListener('click', function(){ choose(b.dataset.concern); }); });
-    chart.querySelectorAll('.tooth').forEach(function(t){
-      t.addEventListener('click', function(){ choose(t.getAttribute('data-concern')); });
-    });
-
-    // Scroll draws the arch; once drawn, a pinned stage walks through the groups
-    // until the visitor picks one.
-    var ticking = false;
-    function frame() {
-      ticking = false;
-      var r = chart.getBoundingClientRect();
-      var vh = window.innerHeight;
-      var draw = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (Math.min(r.height, vh * 1.6) * 0.55)));
-      chart.style.setProperty('--draw', draw.toFixed(3));
-      if (chosen || narrow || reduce) return;
-      var pin = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
-      var i = Math.floor((pin - 0.32) / 0.5 * order.length);
-      show(pin > 0.32 && i < order.length ? order[i] : null, true);
-    }
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', onScroll, { passive: true });
-    frame();
-
-    // ---- states: show how many match the chosen treatment -----------------
-    var statesLede = document.querySelector('[data-states-lede]');
-    var statesLedeDefault = statesLede.textContent;
-    function paintStates() {
-      var d = chosen ? DATA[chosen] : null;
-      document.querySelectorAll('[data-state-match]').forEach(function(el){
-        var s = el.getAttribute('data-state-match');
-        if (d) { el.textContent = d.byState[s] + ' offer ' + d.short.toLowerCase(); el.hidden = false; }
-        else el.hidden = true;
-      });
-      statesLede.textContent = d ? 'Every state and territory. Underneath: how many offer ' + d.name.toLowerCase() + '.' : statesLedeDefault;
-    }
-    document.querySelectorAll('[data-state]').forEach(function(a){
-      a.addEventListener('click', function(){ if (window.GoDentalSearch) GoDentalSearch.set({ state: a.dataset.state }); });
-    });
-
-    // ---- appointment card: arrives filled in with the visitor's choices ---
-    var saved = window.GoDentalSearch ? GoDentalSearch.get() : {};
-    if (saved.concern && DATA[saved.concern]) { chosen = saved.concern; show(chosen, false); paintStates(); }
-    document.getElementById('appt-concern').value = saved.concern || '';
-    document.getElementById('appt-state').value = saved.state || '';
-    document.addEventListener('gd:search', function(e){
-      document.getElementById('appt-state').value = e.detail.state || '';
-    });
-    document.querySelector('.appt-card').addEventListener('submit', function(e){
-      var f = e.target;
-      ['concern', 'state', 'q'].forEach(function(n){ if (!f.elements[n].value) f.elements[n].disabled = true; });
-      if (window.GoDentalSearch) GoDentalSearch.set({ concern: f.elements.concern.value, state: f.elements.state.value });
-    });
-
-    // ---- hero search autocomplete -----------------------------------------
+  (function(){
     var input = document.getElementById('search-input');
     var ac = document.getElementById('search-autocomplete');
     var suburbs = null;
@@ -4244,16 +3866,15 @@ function buildHomepage() {
     document.addEventListener('click', function(e){
       if (!e.target.closest('.hero-search')) ac.classList.remove('open');
     });
-  });
+  })();
   </script>`;
 
   return htmlShell({
     title: 'GoDental.au: find a dentist near you',
     metaDescription:
-      'Find a dentist in Australia. Search ' + totalPractices + ' hand-checked dental practices by suburb, postcode or treatment, in every state and territory.',
+      'Find a dentist in Australia. Search ' + totalPractices + ' dental practices by suburb, postcode or treatment, in every state and territory.',
     bodyClass: 'page-home',
     content,
-    scrollcraft: true,
   });
 }
 
@@ -4373,7 +3994,7 @@ function buildStateIndex(state) {
   </main>
   <script>
   (function(){
-    // Treatment filter: shows every matching practice, and remembers the pick
+    // Treatment filter: shows every matching practice
     var chips=document.querySelectorAll('.chip-btn');
     var allCards=document.querySelectorAll('.practice-card');
     var moreWrap=document.querySelector('.see-more-wrap');
@@ -4394,11 +4015,8 @@ function buildStateIndex(state) {
     chips.forEach(function(c){
       c.addEventListener('click', function(){
         filter(c.dataset.filter);
-        if(window.GoDentalSearch) GoDentalSearch.set({ concern: c.dataset.filter, state: '${state.abbr}' });
       });
     });
-    var saved=window.GoDentalSearch ? GoDentalSearch.get() : {};
-    if(saved.concern && document.querySelector('.chip-btn[data-filter="'+saved.concern+'"]')) filter(saved.concern);
 
     var btn=document.getElementById('see-more-btn');
     if(btn){
@@ -5083,7 +4701,6 @@ function buildSearchPage() {
       document.getElementById('search-title').textContent = t;
       document.title = t + ' | GoDental.au';
     }
-    if (window.GoDentalSearch && (concern || stateName)) GoDentalSearch.set({ concern: concern, state: stateName });
 
     // Filter bar: reflect the current search, and send only the fields in use
     var filterForm = document.getElementById('search-filters');
@@ -5122,7 +4739,7 @@ function buildSearchPage() {
         var list = practices.filter(function(p){ return byConcern(p) && (!stateName || p.stateAbbr === stateName); })
           .sort(function(a, b){ return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.name.localeCompare(b.name); });
         setTitle((concernName ? concernName + ' dentists' : 'Dentists') + (stateName ? ' in ' + stateName : ' in Australia'));
-        status.textContent = list.length + ' practice' + (list.length !== 1 ? 's' : '') + (stateName ? '' : ' across Australia') + '. Pick a state or add a suburb or postcode to narrow it down.';
+        status.textContent = list.length + ' practice' + (list.length !== 1 ? 's' : '') + (stateName ? '. Add a suburb or postcode to narrow it down.' : ' across Australia. Pick a state or add a suburb or postcode to narrow it down.');
         container.innerHTML = list.length
           ? '<div class="practice-list">' + list.map(renderCard).join('') + '</div>'
           : '<div class="no-results-msg"><i class="fa-solid fa-tooth"></i><h2>No matches yet</h2><p>No listed practice in ' + esc(stateName) + ' offers that treatment yet. Try another state.</p></div>';
